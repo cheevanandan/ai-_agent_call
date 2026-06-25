@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VYRA AI Voice Receptionist Portal</title>
+    <!-- Outfit Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0e1117 0%, #161a23 100%);
+            --panel-bg: rgba(22, 28, 38, 0.6);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --text-primary: #ffffff;
+            --text-secondary: #94a3b8;
+            --accent-green: #10b981;
+            --accent-blue: #3b82f6;
+            --accent-amber: #f59e0b;
+            --accent-red: #ef4444;
+            --shadow-premium: 0 12px 40px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Sidebar Styling */
+        aside {
+            width: 320px;
+            background: rgba(14, 17, 23, 0.85);
+            border-right: 1px solid var(--border-color);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            z-index: 10;
+        }
+
+        .logo-section h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .config-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+        }
+
+        .config-card h4 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .input-group {
+            margin-bottom: 12px;
+        }
+
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 5px;
+        }
+
+        .input-control {
+            width: 100%;
+            background: #090a0d;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            padding: 8px 12px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .input-control:focus {
+            border-color: var(--accent-green);
+        }
+
+        /* Toggle Button */
+        .toggle-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 4px 0;
+        }
+
+        .toggle-label {
+            font-size: 0.9rem;
+            color: var(--text-primary);
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.1);
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background-color: var(--accent-green);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(24px);
+        }
+
+        /* Status Pills */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+            width: fit-content;
+        }
+
+        .status-healthy {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--accent-green);
+            border: 1px solid rgba(16, 185, 129, 0.25);
+        }
+
+        .status-unhealthy {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--accent-red);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+        }
+
+        /* Main Content Styling */
+        main {
+            flex: 1;
+            padding: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            overflow-y: auto;
+        }
+
+        .header-main h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 5px;
+        }
+
+        .header-main p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border-color);
+            width: 100%;
+        }
+
+        /* Grid Columns */
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 30px;
+        }
+
+        /* Card panels */
+        .card {
+            background: var(--panel-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 24px;
+            box-shadow: var(--shadow-premium);
+            backdrop-filter: blur(8px);
+        }
+
+        .card-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Phone Screen & Pulse Button inside Dashboard */
+        .phone-container {
+            background: linear-gradient(145deg, #181c25, #11141a);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+            margin-bottom: 25px;
+        }
+
+        .phone-header {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #6c7d93;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .phone-status {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--accent-red);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .phone-screen {
+            background: #090a0d;
+            border-radius: 14px;
+            height: 220px;
+            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 18px;
+            padding: 12px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            text-align: left;
+        }
+
+        .chat-bubble {
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-size: 0.85rem;
+            max-width: 80%;
+            line-height: 1.35;
+        }
+
+        .chat-agent {
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--accent-green);
+            align-self: flex-start;
+            border-bottom-left-radius: 2px;
+        }
+
+        .chat-user {
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--accent-blue);
+            align-self: flex-end;
+            border-bottom-right-radius: 2px;
+        }
+
+        .chat-system {
+            background: rgba(255, 255, 255, 0.05);
+            color: #888;
+            align-self: center;
+            text-align: center;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            padding: 3px 8px;
+        }
+
+        .pulse-ring {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--accent-red);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
+            transition: all 0.3s ease;
+        }
+
+        .pulse-ring span {
+            font-size: 22px;
+        }
+
+        .pulse-active {
+            background: var(--accent-green) !important;
+            animation: pulse-green 1.5s infinite;
+        }
+
+        .pulse-speaking {
+            background: var(--accent-amber) !important;
+            animation: pulse-gold 1.5s infinite;
+        }
+
+        @keyframes pulse-green {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(16, 185, 129, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+        }
+
+        @keyframes pulse-gold {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 12px rgba(245, 158, 11, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+        }
+
+        .btn {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            font-size: 0.85rem;
+        }
+
+        .btn:hover {
+            background: rgba(255,255,255,0.12);
+        }
+
+        .btn-hangup {
+            background: var(--accent-red);
+            border: none;
+            margin-top: 10px;
+        }
+
+        .btn-hangup:hover {
+            background: #dc2626;
+        }
+
+        .input-fallback {
+            margin-top: 12px;
+            display: flex;
+            gap: 6px;
+        }
+
+        .language-tag {
+            font-size: 0.7rem;
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            padding: 1px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        /* Architecture Steps */
+        .step-box {
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            color: #64748b;
+            font-weight: 500;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-bottom: 6px;
+        }
+
+        .step-active {
+            background: rgba(16, 185, 129, 0.1) !important;
+            border: 1px solid var(--accent-green) !important;
+            color: var(--accent-green) !important;
+            box-shadow: 0 0 10px rgba(16, 185, 129, 0.2);
+            transform: scale(1.01);
+        }
+
+        .step-inactive-human {
+            background: rgba(59, 130, 246, 0.08) !important;
+            border: 1px solid var(--accent-blue) !important;
+            color: var(--accent-blue) !important;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.15);
+        }
+
+        /* Context memory table */
+        .memory-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+
+        .memory-table th, .memory-table td {
+            padding: 10px 8px;
+            text-align: left;
+            font-size: 0.85rem;
+        }
+
+        .memory-table th {
+            color: var(--text-secondary);
+            border-bottom: 2px solid rgba(255,255,255,0.06);
+            font-weight: 500;
+        }
+
+        .memory-table td {
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .memory-key {
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .memory-val-filled {
+            color: var(--accent-green);
+            font-weight: bold;
+            font-family: monospace;
+        }
+
+        .memory-val-empty {
+            color: rgba(255,255,255,0.25);
+            font-style: italic;
+        }
+
+        .info-pill {
+            background: rgba(59, 130, 246, 0.08);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+            border-radius: 8px;
+            padding: 10px;
+            font-size: 0.8rem;
+            color: #93c5fd;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        /* Callback logs */
+        .dashboard-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .priority-indicator {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+
+        .p-high {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--accent-red);
+            border: 1px solid var(--accent-red);
+        }
+
+        .p-medium {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--accent-amber);
+            border: 1px solid var(--accent-amber);
+        }
+
+        .p-low {
+            background: rgba(59, 130, 246, 0.15);
+            color: var(--accent-blue);
+            border: 1px solid var(--accent-blue);
+        }
+
+        .summary-card h5 {
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .summary-meta {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+        }
+
+        .summary-text {
+            font-size: 0.85rem;
+            background: rgba(0,0,0,0.25);
+            padding: 8px;
+            border-radius: 6px;
+            color: #cbd5e1;
+            line-height: 1.4;
+            border: 1px solid rgba(255,255,255,0.02);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Configuration -->
+    <aside>
+        <div class="logo-section">
+            <h2>📞 VYRA AI</h2>
+        </div>
+
+        <div class="config-card">
+            <h4>⚙️ Configurations</h4>
+            <div class="input-group">
+                <label>FastAPI Backend Domain/Port</label>
+                <input type="text" class="input-control" id="backend-url-input" placeholder="http://127.0.0.1:8000">
+            </div>
+        </div>
+
+        <div class="config-card">
+            <h4>📡 Availability</h4>
+            <div class="toggle-container">
+                <span class="toggle-label">Representatives Available</span>
+                <label class="switch">
+                    <input type="checkbox" id="human-toggle" onchange="toggleHumanAvailability()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="config-card">
+            <h4>🟢 Status Check</h4>
+            <div class="status-pill status-unhealthy" id="status-pill">
+                <span id="status-pill-text">Checking Connection...</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main>
+        <div class="header-main">
+            <h1>📞 VYRA AI Voice Receptionist Portal</h1>
+            <p>Real-time AI voice-agent call routing and live-dashboard simulation</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="grid-layout">
+            <!-- Left Side: Simulator and Flow -->
+            <div>
+                <div class="card" style="margin-bottom: 30px;">
+                    <div class="card-title">📱 Live Call Simulator</div>
+                    
+                    <div class="phone-container">
+                        <div class="phone-header">☎️ Simulated Call Client</div>
+                        <div class="phone-status">
+                            <span id="phone-dot" style="display:inline-block; width:10px; height:10px; background:var(--accent-red); border-radius:50%;"></span>
+                            <span id="phone-status-text">OFFLINE (Idle)</span>
+                            <span id="phone-lang-tag" class="language-tag" style="display:none;">EN</span>
+                        </div>
+                        
+                        <div class="phone-screen" id="chat-screen">
+                            <div class="chat-bubble chat-system">Click the call button to start the simulation.</div>
+                        </div>
+
+                        <div class="pulse-ring" id="phone-call-btn" onclick="handleCallToggle()">
+                            <span>📞</span>
+                        </div>
+                        <button class="btn btn-hangup" id="phone-hangup-btn" onclick="hangupCall()" style="display:none; width: 120px;">Hang Up</button>
+
+                        <div class="input-fallback" id="input-fallback" style="display:none;">
+                            <input type="text" class="input-control" id="text-input" placeholder="Type response..." onkeypress="handleKeyPress(event)">
+                            <button class="btn" onclick="sendTextInput()">Send</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">🤖 Active Agent Architecture</div>
+                    <div id="arch-pipeline">
+                        <div class="step-box" id="step-call">📞 Customer Calls</div>
+                        <div class="step-box" id="step-checker">🔄 Availability Checker</div>
+                        <div class="step-box" id="step-human" style="display:none;">👤 Human Agent (Call Route)</div>
+                        <div class="step-box" id="step-ai">🤖 AI Agent Activates</div>
+                        <div class="step-box" id="step-stt">🎙️ Web Speech API / Live Mic</div>
+                        <div class="step-box" id="step-gemini">🧠 Gemini 2.5 Flash</div>
+                        <div class="step-box" id="step-memory">📥 Live Memory Buffer (In-Memory Dictionary)</div>
+                        <div class="step-box" id="step-summary">📝 Summary Generation</div>
+                        <div class="step-box" id="step-flush">❌ End Call & Memory Flush</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: State and Dashboard -->
+            <div>
+                <div class="card" style="margin-bottom: 30px;">
+                    <div class="card-title">🧠 In-Memory Python Dictionary (call_context)</div>
+                    <table class="memory-table">
+                        <thead>
+                            <tr>
+                                <th>Context Field</th>
+                                <th>Runtime Value</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="memory-key">NAME</td>
+                                <td id="slot-name" class="memory-val-empty">&lt;empty_slot&gt;</td>
+                            </tr>
+                            <tr>
+                                <td class="memory-key">PHONE</td>
+                                <td id="slot-phone" class="memory-val-empty">&lt;empty_slot&gt;</td>
+                            </tr>
+                            <tr>
+                                <td class="memory-key">PURPOSE</td>
+                                <td id="slot-purpose" class="memory-val-empty">&lt;empty_slot&gt;</td>
+                            </tr>
+                            <tr>
+                                <td class="memory-key">PRIORITY</td>
+                                <td id="slot-priority" class="memory-val-empty">&lt;empty_slot&gt;</td>
+                            </tr>
+                            <tr>
+                                <td class="memory-key">CALLBACK_TIME</td>
+                                <td id="slot-callback" class="memory-val-empty">&lt;empty_slot&gt;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="info-pill" id="memory-tip">
+                        <span>💡</span>
+                        <span>Memory state is currently EMPTY. Start a call to see context slots fill up dynamically.</span>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">📨 Human Agent Dashboard (Callback Logs)</div>
+                    <div class="dashboard-list" id="dashboard-list">
+                        <!-- summaries will load here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Setup backend address dynamically
+        const isLocalFile = window.location.protocol === 'file:';
+        const defaultBackend = isLocalFile ? "http://127.0.0.1:8000" : window.location.origin;
+        document.getElementById('backend-url-input').value = defaultBackend;
+
+        function getBackendUrl() {
+            let url = document.getElementById('backend-url-input').value.trim();
+            if (url.endsWith('/')) {
+                url = url.slice(0, -1);
+            }
+            return url;
+        }
+
+        // Active State variables
+        let isCallActive = false;
+        let callContext = {};
+        let conversationHistory = [];
+        let summaries = JSON.parse(localStorage.getItem('vyra_summaries') || '[]');
+
+        // Web Speech recognition & synthesis
+        let recognition;
+        let silenceTimer = null;
+        let currentUtterance = null;
+
+        // Initialize Speech Recognition
+        if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+            const SpeechReq = window.SpeechRecognition || window.webkitSpeechRecognition;
+            recognition = new SpeechReq();
+            recognition.continuous = true;
+            recognition.interimResults = true;
+            recognition.lang = 'en-IN'; // Default to en-IN, supports mixed English/Tamil
+
+            recognition.onstart = () => {
+                if (isCallActive) {
+                    if (window.speechSynthesis.speaking) {
+                        window.speechSynthesis.cancel();
+                        addChatBubble("System: Agent interrupted by your voice.", "chat-system");
+                        setPhoneStatus("Interrupted Agent...", "var(--accent-amber)");
+                    }
+                }
+            };
+
+            recognition.onresult = (event) => {
+                clearTimeout(silenceTimer);
+                let finalTranscript = '';
+                for (let i = event.resultIndex; i < event.results.length; ++i) {
+                    if (event.results[i].isFinal) {
+                        finalTranscript += event.results[i][0].transcript;
+                    }
+                }
+
+                if (finalTranscript.trim()) {
+                    setPhoneStatus("Listening...", "var(--accent-green)");
+                    // Wait for 1.2 seconds of silence before sending response
+                    silenceTimer = setTimeout(() => {
+                        sendVoiceInput(finalTranscript);
+                    }, 1200);
+                }
+            };
+
+            recognition.onend = () => {
+                if (isCallActive && !window.speechSynthesis.speaking) {
+                    try { recognition.start(); } catch(e){}
+                }
+            };
+        }
+
+        // Core App Functions
+        function addChatBubble(text, type) {
+            const screen = document.getElementById("chat-screen");
+            const bubble = document.createElement("div");
+            bubble.className = `chat-bubble ${type}`;
+            bubble.innerText = text;
+            screen.appendChild(bubble);
+            screen.scrollTop = screen.scrollHeight;
+        }
+
+        function setPhoneStatus(text, color) {
+            document.getElementById("phone-status-text").innerText = text;
+            document.getElementById("phone-dot").style.background = color;
+        }
+
+        function updatePipeline(activeStep, humanAvailable = false) {
+            // Remove active classes
+            document.querySelectorAll('.step-box').forEach(el => el.classList.remove('step-active', 'step-inactive-human'));
+
+            const showHumanStep = humanAvailable;
+            document.getElementById('step-human').style.display = showHumanStep ? 'block' : 'none';
+
+            if (activeStep === 'idle') {
+                return;
+            }
+
+            document.getElementById('step-call').classList.add('step-active');
+            document.getElementById('step-checker').classList.add('step-active');
+
+            if (showHumanStep) {
+                document.getElementById('step-human').classList.add('step-inactive-human');
+                return;
+            }
+
+            document.getElementById('step-ai').classList.add('step-active');
+
+            if (activeStep === 'processing_input') {
+                document.getElementById('step-stt').classList.add('step-active');
+                document.getElementById('step-gemini').classList.add('step-active');
+            }
+            if (activeStep === 'collecting_details' || activeStep === 'processing_input') {
+                document.getElementById('step-memory').classList.add('step-active');
+            }
+            if (activeStep === 'summary_generation') {
+                document.getElementById('step-memory').classList.add('step-active');
+                document.getElementById('step-summary').classList.add('step-active');
+            }
+            if (activeStep === 'end_call') {
+                document.getElementById('step-flush').classList.add('step-active');
+            }
+        }
+
+        function updateMemoryTable(context) {
+            const keys = ["name", "phone", "purpose", "priority", "callback_time"];
+            let hasData = false;
+            
+            keys.forEach(k => {
+                const el = document.getElementById(`slot-${k === 'callback_time' ? 'callback' : k}`);
+                const val = context[k] || '';
+                if (val) {
+                    el.innerText = val;
+                    el.className = "memory-val-filled";
+                    hasData = true;
+                } else {
+                    el.innerText = "<empty_slot>";
+                    el.className = "memory-val-empty";
+                }
+            });
+
+            const tip = document.getElementById("memory-tip");
+            if (hasData) {
+                tip.innerHTML = `<span>💡</span><span>Volatile memory tracks the details Gemini extracts from speech in real-time.</span>`;
+                tip.style.borderColor = "rgba(16, 185, 129, 0.2)";
+                tip.style.background = "rgba(16, 185, 129, 0.05)";
+                tip.style.color = "#a7f3d0";
+            } else {
+                tip.innerHTML = `<span>💡</span><span>Memory state is currently EMPTY. Start a call to see context slots fill up dynamically.</span>`;
+                tip.style.borderColor = "rgba(59, 130, 246, 0.2)";
+                tip.style.background = "rgba(59, 130, 246, 0.08)";
+                tip.style.color = "#93c5fd";
+            }
+        }
+
+        function renderSummaries() {
+            const list = document.getElementById("dashboard-list");
+            list.innerHTML = "";
+            if (summaries.length === 0) {
+                list.innerHTML = `<div class="chat-bubble chat-system" style="max-width:100%; border:1px solid rgba(255,255,255,0.05);">No callbacks received yet. Dispatched summaries from completed AI Agent calls will display here in real-time.</div>`;
+                return;
+            }
+
+            // Show latest first
+            [...summaries].reverse().forEach(sum => {
+                const priorityClass = `p-${(sum.priority || 'medium').toLowerCase()}`;
+                const card = document.createElement("div");
+                card.className = "summary-card";
+                card.innerHTML = `
+                    <span class="priority-indicator ${priorityClass}">${sum.priority || 'MEDIUM'}</span>
+                    <h5>👤 ${sum.name || 'Unknown Caller'}</h5>
+                    <div class="summary-meta">
+                        📞 <b>Phone:</b> ${sum.phone} &nbsp;|&nbsp; 
+                        ⏰ <b>Callback:</b> ${sum.callback_time || 'ASAP'} &nbsp;|&nbsp; 
+                        🎯 <b>Purpose:</b> ${sum.purpose || 'None'}
+                    </div>
+                    <div class="summary-text">
+                        📝 ${sum.summary}
+                    </div>
+                `;
+                list.appendChild(card);
+            });
+        }
+
+        function speakText(text, callback) {
+            window.speechSynthesis.cancel();
+            if (!text) {
+                if (callback) callback();
+                return;
+            }
+
+            if (recognition) {
+                try { recognition.stop(); } catch(e){}
+            }
+
+            currentUtterance = new SpeechSynthesisUtterance(text);
+            
+            // Check language script
+            if (/[^\x00-\x7F]/.test(text)) {
+                currentUtterance.lang = "ta-IN";
+            } else {
+                currentUtterance.lang = "en-IN";
+            }
+
+            currentUtterance.onstart = () => {
+                setPhoneStatus("AI Agent Speaking...", "var(--accent-amber)");
+                document.getElementById("phone-call-btn").className = "pulse-ring pulse-speaking";
+            };
+
+            currentUtterance.onend = () => {
+                setPhoneStatus("Listening...", "var(--accent-green)");
+                document.getElementById("phone-call-btn").className = "pulse-ring pulse-active";
+                if (callback) callback();
+                
+                if (isCallActive && recognition) {
+                    try { recognition.start(); } catch(e){}
+                }
+            };
+
+            currentUtterance.onerror = (e) => {
+                console.error("Speech synthesis error", e);
+                setPhoneStatus("Listening...", "var(--accent-green)");
+                document.getElementById("phone-call-btn").className = "pulse-ring pulse-active";
+                if (isCallActive && recognition) {
+                    try { recognition.start(); } catch(err){}
+                }
+            };
+
+            window.speechSynthesis.speak(currentUtterance);
+        }
+
+        function handleCallToggle() {
+            if (!isCallActive) {
+                startCall();
+            } else {
+                hangupCall();
+            }
+        }
+
+        function startCall() {
+            const screen = document.getElementById("chat-screen");
+            screen.innerHTML = "";
+            addChatBubble("System: Dialing and routing call...", "chat-system");
+            
+            const humanAvailable = document.getElementById("human-toggle").checked;
+            updatePipeline('checker', humanAvailable);
+
+            const url = getBackendUrl();
+            fetch(`${url}/api/call/start`, { method: "POST" })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.status === "transferred") {
+                        addChatBubble("Connecting to Human Representative...", "chat-agent");
+                        speakText(data.response_text);
+                        setPhoneStatus("Routed to Human", "var(--accent-blue)");
+                        updatePipeline('checker', true);
+                        return;
+                    }
+
+                    isCallActive = true;
+                    document.getElementById("phone-call-btn").style.display = "none";
+                    document.getElementById("phone-hangup-btn").style.display = "inline-block";
+                    document.getElementById("input-fallback").style.display = "flex";
+                    setPhoneStatus("AI Receptionist Active", "var(--accent-green)");
+                    document.getElementById("phone-call-btn").className = "pulse-ring pulse-active";
+                    
+                    addChatBubble(`Agent: ${data.response_text}`, "chat-agent");
+                    speakText(data.response_text);
+
+                    callContext = data.context || {};
+                    conversationHistory = data.conversation_history || [];
+                    updateMemoryTable(callContext);
+                    updatePipeline(data.step, false);
+                })
+                .catch(err => {
+                    console.error(err);
+                    addChatBubble("System: Connection failed. Verify FastAPI server is running.", "chat-system");
+                });
+        }
+
+        function processInput(textVal) {
+            setPhoneStatus("Agent Thinking...", "var(--accent-amber)");
+            updatePipeline('processing_input', false);
+
+            const url = getBackendUrl();
+            fetch(`${url}/api/call/respond`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    user_input: textVal,
+                    call_context: callContext,
+                    conversation_history: conversationHistory
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                addChatBubble(`Agent: ${data.response_text}`, "chat-agent");
+                
+                // Show language tag
+                const langTag = document.getElementById("phone-lang-tag");
+                if (data.detected_language) {
+                    langTag.style.display = "inline-block";
+                    langTag.innerText = data.detected_language.toUpperCase();
+                } else {
+                    langTag.style.display = "none";
+                }
+
+                if (data.status === "ended") {
+                    speakText(data.response_text, () => {
+                        setTimeout(() => {
+                            // Add summary to dashboard
+                            if (data.summary) {
+                                summaries.push(data.summary);
+                                localStorage.setItem('vyra_summaries', JSON.stringify(summaries));
+                                renderSummaries();
+                            }
+                            cleanUpUI();
+                            addChatBubble("Call finished. Session context cleared.", "chat-system");
+                            updatePipeline('end_call', false);
+                            setTimeout(() => updatePipeline('idle', false), 2000);
+                        }, 500);
+                    });
+                } else {
+                    speakText(data.response_text);
+                    callContext = data.context || {};
+                    conversationHistory = data.conversation_history || [];
+                    updateMemoryTable(callContext);
+                    updatePipeline(data.step, false);
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                addChatBubble("System: Request failed.", "chat-system");
+                setPhoneStatus("Error", "var(--accent-red)");
+            });
+        }
+
+        function sendVoiceInput(transcript) {
+            addChatBubble(`You: ${transcript}`, "chat-user");
+            processInput(transcript);
+        }
+
+        function sendTextInput() {
+            const input = document.getElementById("text-input");
+            const val = input.value.trim();
+            if (!val) return;
+
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+            }
+
+            addChatBubble(`You: ${val}`, "chat-user");
+            input.value = "";
+            processInput(val);
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter') {
+                sendTextInput();
+            }
+        }
+
+        function hangupCall() {
+            if (!isCallActive) return;
+            window.speechSynthesis.cancel();
+            if (recognition) {
+                try { recognition.stop(); } catch(e){}
+            }
+
+            const url = getBackendUrl();
+            fetch(`${url}/api/call/end`, { method: "POST" })
+                .then(() => {
+                    cleanUpUI();
+                    addChatBubble("System: Call ended. Context cleared.", "chat-system");
+                    updatePipeline('end_call', false);
+                    setTimeout(() => updatePipeline('idle', false), 2000);
+                })
+                .catch(err => {
+                    console.error(err);
+                    cleanUpUI();
+                });
+        }
+
+        function cleanUpUI() {
+            isCallActive = false;
+            document.getElementById("phone-call-btn").style.display = "flex";
+            document.getElementById("phone-call-btn").className = "pulse-ring";
+            document.getElementById("phone-hangup-btn").style.display = "none";
+            document.getElementById("input-fallback").style.display = "none";
+            document.getElementById("phone-lang-tag").style.display = "none";
+            setPhoneStatus("OFFLINE (Idle)", "var(--accent-red)");
+            callContext = {};
+            conversationHistory = [];
+            updateMemoryTable({});
+        }
+
+        // Availability Toggle
+        function toggleHumanAvailability() {
+            const available = document.getElementById("human-toggle").checked;
+            const url = getBackendUrl();
+            fetch(`${url}/api/call/toggle-human`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ available: available })
+            }).catch(e => console.error("Toggle request failed", e));
+        }
+
+        // Healthcheck loop
+        function checkBackendHealth() {
+            const url = getBackendUrl();
+            const pill = document.getElementById("status-pill");
+            const pillText = document.getElementById("status-pill-text");
+
+            fetch(`${url}/`, { method: "GET" })
+                .then(res => {
+                    if (res.status === 200) {
+                        pill.className = "status-pill status-healthy";
+                        pillText.innerText = "Connected to Backend";
+                    } else {
+                        pill.className = "status-pill status-unhealthy";
+                        pillText.innerText = "Backend Connection Error";
+                    }
+                })
+                .catch(() => {
+                    pill.className = "status-pill status-unhealthy";
+                    pillText.innerText = "Backend Offline";
+                });
+        }
+
+        // Setup periodic healthcheck
+        setInterval(checkBackendHealth, 3000);
+        checkBackendHealth();
+
+        // Initial render
+        renderSummaries();
+    </script>
+</body>
+</html>
